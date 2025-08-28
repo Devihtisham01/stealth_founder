@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}{{ founder.full_name }} – AI Founder Detection{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <a href="/" class="btn btn-outline-secondary mb-3">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+    
+    <!-- Founder Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2 class="mb-2">{{ founder.full_name }}</h2>
+            <p class="text-muted mb-1">
+                <i class="bi bi-building"></i>
+                {% if founder.last_big_tech_departure_date.company %}
+                    Left {{ founder.last_big_tech_departure_date.company }} 
+                    {% if founder.last_big_tech_departure_date.departure_date %}
+                        in {{ founder.last_big_tech_departure_date.departure_date }}
+                    {% endif %}
+                    {% if founder.last_big_tech_departure_date.title %}
+                        as {{ founder.last_big_tech_departure_date.title }}
+                    {% endif %}
+                {% else %}
+                    Ex-Big Tech Employee
+                {% endif %}
+            </p>
+            {% if founder.linkedin_url %}
+            <p>
+                <a href="https://{{ founder.linkedin_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-linkedin"></i> LinkedIn Profile
+                </a>
+            </p>
+            {% endif %}
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 class="text-primary">{{ founder.founder_score|round(1) }}/10</h4>
+                    <small class="text-muted">Founder Potential Score</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Founder Details -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-person-badge"></i> Professional Background</h5>
+                </div>
+                <div class="card-body">
+                    {% if founder.current_company.title %}
+                    <p><strong>Current Role:</strong> {{ founder.current_company.title }}
+                        {% if founder.current_company.name %} at {{ founder.current_company.name }}{% endif %}
+                    </p>
+                    {% endif %}
+                    
+                    {% if founder.last_big_tech_departure_date.role %}
+                    <p><strong>Last Role:</strong> {{ founder.last_big_tech_departure_date.role|title }}
+                        {% if founder.last_big_tech_departure_date.sub_role %} ({{ founder.last_big_tech_departure_date.sub_role|replace('_', ' ')|title }}){% endif %}
+                    </p>
+                    {% endif %}
+                    
+                    {% if founder.location.job_location.locality %}
+                    <p><strong>Location:</strong> 
+                        {{ founder.location.job_location.locality }}{% if founder.location.job_location.region %}, {{ founder.location.job_location.region }}{% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-check2-circle"></i> Qualification Reasons</h5>
+                </div>
+                <div class="card-body">
+                    {% if founder.qualification_reasons %}
+                        <ul class="list-unstyled mb-0">
+                            {% for reason in founder.qualification_reasons %}
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                {{ reason }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">No specific reasons listed</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matched Startups -->
+    <h4 class="mb-4">
+        <i class="bi bi-rocket"></i>
+        Matched Startups
+        <span class="badge bg-primary">{{ founder.matched_startups|length }}</span>
+    </h4>
+    
+    {% if not founder.matched_startups %}
+        <div class="text-center py-5">
+            <i class="bi bi-search display-4 text-muted"></i>
+            <h5 class="text-muted">No startup matches found</h5>
+            <p class="text-muted">This founder doesn't currently show employment connections to any qualified startups.</p>
+        </div>
+    {% else %}
+    <div class="row">
+        {% for match in founder.matched_startups %}
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title mb-0">{{ match.startup.name }}</h5>
+                        <span class="badge {{ 'bg-success' if match.confidence_score >= 85 else 'bg-warning text-dark' if match.confidence_score >= 70 else 'bg-secondary' }}">
+                            {{ match.confidence_score|round(1) }}%
+                        </span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted">Industry:</small>
+                        <div>{{ match.startup.industry or 'Not specified' }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted">Founded:</small>
+                            <div>{{ match.startup.founded or 'Unknown' }}</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Size:</small>
+                            <div>{{ match.startup.size or 'Unknown' }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted">Match Reasons:</small>
+                        {% if match.match_reasons %}
+                            <ul class="list-unstyled mb-0 mt-1">
+                                {% for reason in match.match_reasons[:3] %}
+                                <li class="small">
+                                    <i class="bi bi-check text-success me-1"></i>
+                                    {{ reason }}
+                                </li>
+                                {% endfor %}
+                                {% if match.match_reasons|length > 3 %}
+                                <li class="small text-muted">
+                                    ... and {{ match.match_reasons|length - 3 }} more
+                                </li>
+                                {% endif %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                    
+                    {% if match.risk_factors %}
+                    <div class="mb-2">
+                        <small class="text-muted">Risk Factors:</small>
+                        <ul class="list-unstyled mb-0 mt-1">
+                            {% for risk in match.risk_factors[:2] %}
+                            <li class="small text-warning">
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                {{ risk }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-footer bg-transparent">
+                    <small class="text-muted">
+                        <strong>Confidence Tier:</strong> 
+                        {{ match.confidence_tier|replace('_', ' ')|title }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+</style>
+{% endblock %}

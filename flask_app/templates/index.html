@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <!-- Mode Toggle -->
+    <div class="card mb-4 border-primary">
+        <div class="card-body text-center">
+            <h4 class="mb-3">
+                <i class="bi bi-toggle-on"></i>
+                Detection Mode
+            </h4>
+            <div class="btn-group btn-group-lg" role="group">
+                <a href="/?mode=founders&confidence={{ confidence_filter }}&filter={{ selected_filter or '' }}"
+                   class="btn {{ 'btn-primary' if mode == 'founders' else 'btn-outline-primary' }}">
+                    <i class="bi bi-people"></i>
+                    Potential Founders
+                </a>
+                <a href="/?mode=startups&confidence={{ confidence_filter }}&filter={{ selected_filter or '' }}"
+                   class="btn {{ 'btn-primary' if mode == 'startups' else 'btn-outline-primary' }}">
+                    <i class="bi bi-rocket"></i>
+                    Potential Startups
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card {{ 'stats-card' if mode == 'founders' else 'bg-info' }} text-white text-center">
+                <div class="card-body">
+                    <h4 class="card-title">{{ stats.founders_with_matches if mode == 'founders' else stats.startups_with_matches }}</h4>
+                    <p class="card-text">{{ 'Potential Founders' if mode == 'founders' else 'Potential Startups' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h4 class="card-title">{{ stats.high_confidence_matches }}</h4>
+                    <p class="card-text">High Confidence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark text-center">
+                <div class="card-body">
+                    <h4 class="card-title">{{ stats.total_matches }}</h4>
+                    <p class="card-text">Total Matches</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-secondary text-white text-center">
+                <div class="card-body">
+                    <h4 class="card-title">{{ stats.total_startups if mode == 'founders' else stats.total_founders }}</h4>
+                    <p class="card-text">{{ 'Qualified Startups' if mode == 'founders' else 'Qualified Founders' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4">
+        {% if mode == 'founders' %}
+            <i class="bi bi-people"></i>
+            Potential Stealth Founders
+        {% else %}
+            <i class="bi bi-rocket"></i>
+            Potential Stealth Startups
+        {% endif %}
+        <small class="text-muted">({{ items|length }} found)</small>
+    </h2>
+
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <!-- Filter Options -->
+                <div class="col-md-8 mb-3">
+                    <h6>Filter by {{ 'Previous Company:' if mode == 'founders' else 'Industry:' }}</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/?mode={{ mode }}&confidence={{ confidence_filter }}"
+                           class="btn btn-sm {{ 'btn-primary' if not selected_filter else 'btn-outline-primary' }}">
+                           All {{ 'Companies' if mode == 'founders' else 'Industries' }}
+                        </a>
+                        {% for option in filter_options[:10] %}
+                            <a href="/?mode={{ mode }}&filter={{ option }}&confidence={{ confidence_filter }}"
+                               class="btn btn-sm {{ 'btn-primary' if selected_filter == option else 'btn-outline-primary' }}">
+                               {{ option }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Confidence Filter -->
+                <div class="col-md-4 mb-3">
+                    <h6>Filter by Confidence:</h6>
+                    <div class="btn-group" role="group">
+                        <a href="/?mode={{ mode }}&filter={{ selected_filter or '' }}&confidence=all"
+                           class="btn btn-sm {{ 'btn-secondary' if confidence_filter == 'all' else 'btn-outline-secondary' }}">
+                           All
+                        </a>
+                        <a href="/?mode={{ mode }}&filter={{ selected_filter or '' }}&confidence=high"
+                           class="btn btn-sm {{ 'btn-success' if confidence_filter == 'high' else 'btn-outline-success' }}">
+                           High (85+)
+                        </a>
+                        <a href="/?mode={{ mode }}&filter={{ selected_filter or '' }}&confidence=medium"
+                           class="btn btn-sm {{ 'btn-warning' if confidence_filter == 'medium' else 'btn-outline-warning' }}">
+                           Medium (70-84)
+                        </a>
+                        <a href="/?mode={{ mode }}&filter={{ selected_filter or '' }}&confidence=low"
+                           class="btn btn-sm {{ 'btn-secondary' if confidence_filter == 'low' else 'btn-outline-secondary' }}">
+                           Low (<70)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items List -->
+    {% if not items %}
+        <div class="text-center py-5">
+            <i class="bi bi-search display-1 text-muted"></i>
+            <h4 class="text-muted">No {{ 'founders' if mode == 'founders' else 'startups' }} found</h4>
+            <p class="text-muted">Try adjusting your filters or refresh the data.</p>
+        </div>
+    {% else %}
+    <div class="row">
+        {% for item in items %}
+        <div class="col-lg-6 mb-4">
+            {% if mode == 'founders' %}
+                <!-- Founder Card -->
+                <div class="card founder-card h-100 {{ 'high-confidence' if item.highest_confidence >= 85 else 'medium-confidence' if item.highest_confidence >= 70 else 'low-confidence' }}"
+                     onclick="window.location.href='/founder/{{ item.id }}'" style="cursor: pointer;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title mb-1">{{ item.full_name }}</h5>
+                                <p class="text-muted mb-0">
+                                    <i class="bi bi-building"></i>
+                                    {% if item.last_big_tech_departure_date.company %}
+                                        Left {{ item.last_big_tech_departure_date.company }}
+                                    {% else %}
+                                        Ex-Big Tech
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge {{ 'confidence-high' if item.highest_confidence >= 85 else 'confidence-medium' if item.highest_confidence >= 70 else 'confidence-low' }}">
+                                    {{ item.highest_confidence|round(1) }}% confidence
+                                </span>
+                                <br>
+                                <small class="text-muted">{{ item.total_matches }} match{{ 'es' if item.total_matches != 1 else '' }}</small>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <small class="text-muted">Departure:</small>
+                                <div>{{ item.last_big_tech_departure_date.departure_date or 'Unknown' }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Founder Score:</small>
+                                <div>{{ item.founder_score|round(1) }}/10</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted">Current Role:</small>
+                            <div>
+                                {% if item.current_company.title %}
+                                    {{ item.current_company.title }}
+                                    {% if item.current_company.name %}
+                                        at {{ item.current_company.name }}
+                                    {% endif %}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <small class="text-muted">Top Matched Startup:</small>
+                            {% if item.matched_startups %}
+                                {% set top_match = item.matched_startups[0] %}
+                                <div class="fw-bold">{{ top_match.startup.name }}</div>
+                                <small class="text-muted">{{ top_match.startup.industry or 'Tech' }} • {{ top_match.confidence_score|round(1) }}% match</small>
+                            {% else %}
+                                <div class="text-muted">No matches found</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                            <i class="bi bi-eye"></i>
+                            Click to view details →
+                        </small>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Startup Card -->
+                <div class="card startup-card h-100 {{ 'high-confidence' if item.highest_confidence >= 85 else 'medium-confidence' if item.highest_confidence >= 70 else 'low-confidence' }}"
+                     onclick="window.location.href='/startup/{{ item.id }}'" style="cursor: pointer;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title mb-1">{{ item.name }}</h5>
+                                <p class="text-muted mb-0">
+                                    <i class="bi bi-building"></i>
+                                    {{ item.industry }} • Founded {{ item.founded }}
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge {{ 'confidence-high' if item.highest_confidence >= 85 else 'confidence-medium' if item.highest_confidence >= 70 else 'confidence-low' }}">
+                                    {{ item.highest_confidence|round(1) }}% confidence
+                                </span>
+                                <br>
+                                <small class="text-muted">{{ item.total_matches }} founder{{ 's' if item.total_matches != 1 else '' }}</small>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <small class="text-muted">Size:</small>
+                                <div>{{ item.size }} ({{ item.employee_count }} employees)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Tech Score:</small>
+                                <div>{{ item.tech_score|round(1) }}/10</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted">Location:</small>
+                            <div>{{ item.location.locality or 'Unknown' }}, {{ item.location.region or 'Unknown' }}</div>
+                        </div>
+
+                        <div class="mt-3">
+                            <small class="text-muted">Top Matched Founder:</small>
+                            {% if item.matched_founders %}
+                                {% set top_match = item.matched_founders[0] %}
+                                <div class="fw-bold">{{ top_match.founder.full_name }}</div>
+                                <small class="text-muted">Ex-{{ top_match.founder.last_big_tech_departure_date.company or 'Big Tech' }} • {{ top_match.confidence_score|round(1) }}% match</small>
+                            {% else %}
+                                <div class="text-muted">No matches found</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                            <i class="bi bi-eye"></i>
+                            Click to view details →
+                        </small>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.startup-card {
+    border-left: 4px solid #17a2b8;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.startup-card.high-confidence {
+    border-left-color: #28a745;
+}
+.startup-card.medium-confidence {
+    border-left-color: #ffc107;
+}
+.startup-card.low-confidence {
+    border-left-color: #6c757d;
+}
+</style>
+{% endblock %}

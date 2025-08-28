@@ -1,0 +1,472 @@
+[
+  {
+    "pdl_id": "founder_001_2024",
+    "full_name": "Sarah Chen",
+    "first_name": "Sarah",
+    "last_name": "Chen",
+    "middle_name": null,
+    "founder_score": 8.7,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "San Francisco",
+        "region": "California",
+        "metro": "San Francisco Bay Area",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "NeuralLink AI",
+      "start_date": "2024-02",
+      "title": "Co-Founder & CTO",
+      "role": "engineering",
+      "sub_role": "software",
+      "levels": ["director", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Google",
+      "departure_date": "2024-01",
+      "role": "engineering",
+      "sub_role": "data_science",
+      "title": "Senior Staff Machine Learning Engineer",
+      "levels": ["senior", "staff"],
+      "start_date": "2020-06",
+      "duration_years": 3.6
+    },
+    "linkedin_url": "linkedin.com/in/sarahchen-ml",
+    "skills": ["machine learning", "tensorflow", "python", "deep learning", "computer vision"],
+    "education": [
+      {
+        "school": "Stanford University",
+        "degrees": ["phd"],
+        "majors": ["computer science"],
+        "minors": [],
+        "start_date": "2016",
+        "end_date": "2020",
+        "location": {
+          "locality": "Stanford",
+          "region": "California",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Google in 2024-01 as Senior Staff ML Engineer",
+      "Role: Co-Founder & CTO (director, founder)",
+      "AI/ML skills: machine learning, tensorflow, deep learning",
+      "Education: Stanford University",
+      "Location: San Francisco, California"
+    ]
+  },
+  {
+    "pdl_id": "founder_002_2024",
+    "full_name": "Marcus Rodriguez",
+    "first_name": "Marcus",
+    "last_name": "Rodriguez",
+    "middle_name": null,
+    "founder_score": 7.9,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Seattle",
+        "region": "Washington",
+        "metro": "Seattle",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "CloudScale Systems",
+      "start_date": "2023-09",
+      "title": "Founder & CEO",
+      "role": "operations",
+      "sub_role": "executive",
+      "levels": ["ceo", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Microsoft",
+      "departure_date": "2023-08",
+      "role": "product",
+      "sub_role": "product_management",
+      "title": "Principal Product Manager",
+      "levels": ["principal"],
+      "start_date": "2019-03",
+      "duration_years": 4.4
+    },
+    "linkedin_url": "linkedin.com/in/marcusrodriguez-pm",
+    "skills": ["product management", "cloud computing", "kubernetes", "aws", "product strategy"],
+    "education": [
+      {
+        "school": "University of Washington",
+        "degrees": ["masters"],
+        "majors": ["business administration"],
+        "minors": [],
+        "start_date": "2017",
+        "end_date": "2019",
+        "location": {
+          "locality": "Seattle",
+          "region": "Washington",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Microsoft in 2023-08 as Principal Product Manager",
+      "Role: Founder & CEO (ceo, founder)",
+      "Tech skills: product management, cloud computing, aws",
+      "Location: Seattle, Washington"
+    ]
+  },
+  {
+    "pdl_id": "founder_003_2024",
+    "full_name": "Priya Patel",
+    "first_name": "Priya",
+    "last_name": "Patel",
+    "middle_name": null,
+    "founder_score": 8.2,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Austin",
+        "region": "Texas",
+        "metro": "Austin",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "FinTech Innovations",
+      "start_date": "2024-03",
+      "title": "Co-Founder & Head of Engineering",
+      "role": "engineering",
+      "sub_role": "software",
+      "levels": ["head", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Meta",
+      "departure_date": "2024-02",
+      "role": "engineering",
+      "sub_role": "software",
+      "title": "Staff Software Engineer",
+      "levels": ["staff"],
+      "start_date": "2021-01",
+      "duration_years": 3.1
+    },
+    "linkedin_url": "linkedin.com/in/priyapatel-eng",
+    "skills": ["python", "react", "blockchain", "fintech", "distributed systems"],
+    "education": [
+      {
+        "school": "MIT",
+        "degrees": ["bachelors"],
+        "majors": ["computer science"],
+        "minors": ["economics"],
+        "start_date": "2017",
+        "end_date": "2021",
+        "location": {
+          "locality": "Cambridge",
+          "region": "Massachusetts",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Meta in 2024-02 as Staff Software Engineer",
+      "Role: Co-Founder & Head of Engineering (head, founder)",
+      "Tech skills: python, blockchain, fintech",
+      "Education: MIT",
+      "Location: Austin, Texas"
+    ]
+  },
+  {
+    "pdl_id": "founder_004_2024",
+    "full_name": "David Kim",
+    "first_name": "David",
+    "last_name": "Kim",
+    "middle_name": null,
+    "founder_score": 7.5,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "New York",
+        "region": "New York",
+        "metro": "New York City",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "HealthTech Solutions",
+      "start_date": "2023-11",
+      "title": "Co-Founder & CPO",
+      "role": "product",
+      "sub_role": "product_management",
+      "levels": ["director", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Amazon",
+      "departure_date": "2023-10",
+      "role": "product",
+      "sub_role": "product_management",
+      "title": "Senior Principal Product Manager",
+      "levels": ["senior", "principal"],
+      "start_date": "2018-07",
+      "duration_years": 5.3
+    },
+    "linkedin_url": "linkedin.com/in/davidkim-product",
+    "skills": ["product management", "healthcare", "data analytics", "user experience", "agile"],
+    "education": [
+      {
+        "school": "Harvard University",
+        "degrees": ["mba"],
+        "majors": ["business administration"],
+        "minors": [],
+        "start_date": "2016",
+        "end_date": "2018",
+        "location": {
+          "locality": "Cambridge",
+          "region": "Massachusetts",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Amazon in 2023-10 as Senior Principal PM",
+      "Role: Co-Founder & CPO (director, founder)",
+      "Business skills: product management, healthcare, data analytics",
+      "Education: Harvard University",
+      "Location: New York, New York"
+    ]
+  },
+  {
+    "pdl_id": "founder_005_2024",
+    "full_name": "Emily Zhang",
+    "first_name": "Emily",
+    "last_name": "Zhang",
+    "middle_name": null,
+    "founder_score": 8.4,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Los Angeles",
+        "region": "California",
+        "metro": "Los Angeles",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "RoboVision AI",
+      "start_date": "2024-01",
+      "title": "Founder & CEO",
+      "role": "research",
+      "sub_role": "scientific",
+      "levels": ["ceo", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "OpenAI",
+      "departure_date": "2023-12",
+      "role": "research",
+      "sub_role": "scientific",
+      "title": "Research Scientist",
+      "levels": ["senior"],
+      "start_date": "2022-03",
+      "duration_years": 1.8
+    },
+    "linkedin_url": "linkedin.com/in/emilyzhang-ai",
+    "skills": ["artificial intelligence", "computer vision", "robotics", "pytorch", "research"],
+    "education": [
+      {
+        "school": "Carnegie Mellon University",
+        "degrees": ["phd"],
+        "majors": ["robotics"],
+        "minors": [],
+        "start_date": "2018",
+        "end_date": "2022",
+        "location": {
+          "locality": "Pittsburgh",
+          "region": "Pennsylvania",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left OpenAI in 2023-12 as Research Scientist",
+      "Role: Founder & CEO (ceo, founder)",
+      "AI/ML skills: artificial intelligence, computer vision, robotics",
+      "Education: Carnegie Mellon University",
+      "Location: Los Angeles, California"
+    ]
+  },
+  {
+    "pdl_id": "founder_006_2024",
+    "full_name": "James Wilson",
+    "first_name": "James",
+    "last_name": "Wilson",
+    "middle_name": null,
+    "founder_score": 7.1,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Boston",
+        "region": "Massachusetts",
+        "metro": "Boston",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "CyberShield Security",
+      "start_date": "2023-07",
+      "title": "Co-Founder & CTO",
+      "role": "engineering",
+      "sub_role": "software",
+      "levels": ["director", "founder"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Apple",
+      "departure_date": "2023-06",
+      "role": "engineering",
+      "sub_role": "software",
+      "title": "Senior Software Engineer",
+      "levels": ["senior"],
+      "start_date": "2020-09",
+      "duration_years": 2.8
+    },
+    "linkedin_url": "linkedin.com/in/jameswilson-security",
+    "skills": ["cybersecurity", "network security", "python", "golang", "encryption"],
+    "education": [
+      {
+        "school": "MIT",
+        "degrees": ["masters"],
+        "majors": ["computer science"],
+        "minors": ["cybersecurity"],
+        "start_date": "2018",
+        "end_date": "2020",
+        "location": {
+          "locality": "Cambridge",
+          "region": "Massachusetts",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Apple in 2023-06 as Senior Software Engineer",
+      "Role: Co-Founder & CTO (director, founder)",
+      "Tech skills: cybersecurity, network security, python",
+      "Education: MIT",
+      "Location: Boston, Massachusetts"
+    ]
+  },
+  {
+    "pdl_id": "founder_007_2024",
+    "full_name": "Lisa Thompson",
+    "first_name": "Lisa",
+    "last_name": "Thompson",
+    "middle_name": null,
+    "founder_score": 6.8,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Denver",
+        "region": "Colorado",
+        "metro": "Denver",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "GreenTech Analytics",
+      "start_date": "2024-04",
+      "title": "VP of Data Science",
+      "role": "analyst",
+      "sub_role": "data_science",
+      "levels": ["vp"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Nvidia",
+      "departure_date": "2024-03",
+      "role": "research",
+      "sub_role": "data_science",
+      "title": "Principal Data Scientist",
+      "levels": ["principal"],
+      "start_date": "2021-08",
+      "duration_years": 2.6
+    },
+    "linkedin_url": "linkedin.com/in/lisathompson-data",
+    "skills": ["data science", "machine learning", "climate tech", "sustainability", "sql"],
+    "education": [
+      {
+        "school": "University of Colorado Boulder",
+        "degrees": ["phd"],
+        "majors": ["environmental science"],
+        "minors": ["data science"],
+        "start_date": "2017",
+        "end_date": "2021",
+        "location": {
+          "locality": "Boulder",
+          "region": "Colorado",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Nvidia in 2024-03 as Principal Data Scientist",
+      "Role: VP of Data Science (vp)",
+      "AI/ML skills: data science, machine learning, climate tech",
+      "Education: University of Colorado Boulder",
+      "Location: Denver, Colorado"
+    ]
+  },
+  {
+    "pdl_id": "founder_008_2024",
+    "full_name": "Michael Chang",
+    "first_name": "Michael",
+    "last_name": "Chang",
+    "middle_name": null,
+    "founder_score": 7.3,
+    "location": {
+      "country": "united states",
+      "job_location": {
+        "locality": "Portland",
+        "region": "Oregon",
+        "metro": "Portland",
+        "country": "united states"
+      }
+    },
+    "current_company": {
+      "name": "DevOps Automation Inc",
+      "start_date": "2023-12",
+      "title": "Lead Engineer",
+      "role": "engineering",
+      "sub_role": "devops",
+      "levels": ["lead"]
+    },
+    "last_big_tech_departure_date": {
+      "company": "Netflix",
+      "departure_date": "2023-11",
+      "role": "engineering",
+      "sub_role": "devops",
+      "title": "Staff DevOps Engineer",
+      "levels": ["staff"],
+      "start_date": "2019-05",
+      "duration_years": 4.5
+    },
+    "linkedin_url": "linkedin.com/in/michaelchang-devops",
+    "skills": ["devops", "kubernetes", "docker", "aws", "infrastructure"],
+    "education": [
+      {
+        "school": "University of California, Berkeley",
+        "degrees": ["bachelors"],
+        "majors": ["computer science"],
+        "minors": [],
+        "start_date": "2015",
+        "end_date": "2019",
+        "location": {
+          "locality": "Berkeley",
+          "region": "California",
+          "country": "united states"
+        }
+      }
+    ],
+    "qualification_reasons": [
+      "Left Netflix in 2023-11 as Staff DevOps Engineer",
+      "Role: Lead Engineer (lead)",
+      "Tech skills: devops, kubernetes, aws",
+      "Location: Portland, Oregon"
+    ]
+  }
+]
